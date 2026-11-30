@@ -1,5 +1,5 @@
 /* Self-hosted fonts (Latin subset): no requests to Google */
-@import '@fontsource/chango/latin-400.css';
+@import '@fontsource/space-mono/latin-700.css';
 @import '@fontsource/roboto/latin-400.css';
 @import '@fontsource/roboto/latin-500.css';
 @import '@fontsource/roboto-mono/latin-400.css';
@@ -29,7 +29,7 @@
   --ink-2: #55536a; /* 6.8:1 */
 
   /* Type */
-  --display: Chango, 'Arial Black', sans-serif;
+  --display: 'Space Mono', ui-monospace, monospace;
   --sans: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Roboto Mono', ui-monospace, Consolas, monospace;
 
@@ -117,11 +117,32 @@ a:focus-visible {
   }
 }
 
-/* Value statement under the hero */
-.value-statement {
-  max-width: 36rem;
-  margin-top: 48px;
-  font-size: 19px;
-  line-height: 1.55;
-  color: var(--text-2);
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+.site-footer {
+  padding-block: 96px 48px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
 }

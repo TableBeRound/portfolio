@@ -1,19 +1,28 @@
+import About from './components/About'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
-import { site } from './content/site'
+import Skills from './components/Skills'
+import Statement from './components/Statement'
 
 export default function App() {
   return (
     <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Header />
-      <main id="top">
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <div className="wrap">
-          <p className="value-statement">{site.valueStatement}</p>
-        </div>
+        <Statement />
+        <About />
+        <Skills />
         <Projects />
+        <Contact />
       </main>
+      <Footer />
     </>
   )
 }

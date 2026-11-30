@@ -1,0 +1,79 @@
+/* White band under the hero: statement, topics, then the two actions, all centred */
+.statement {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.statement-inner {
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  padding-block: 120px;
+  text-align: center;
+}
+
+.statement-lead {
+  font-size: clamp(28px, 3.8vw, 44px);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Topics and bars spread edge to edge across the content width,
+   so every gap is the same and each bar sits halfway between its neighbours */
+.statement-topics {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.statement-bar {
+  color: rgb(14 13 20 / 0.25);
+}
+
+.statement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-outline {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgb(14 13 20 / 0.2);
+}
+
+.btn-outline:hover {
+  background: rgb(14 13 20 / 0.06);
+}
+
+.statement a:focus-visible {
+  outline-color: var(--violet);
+}
+
+/* Below 760px the gaps would drop under 24px: stack the topics, without bars */
+@media (max-width: 759px) {
+  .statement-topics {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .statement-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .statement-inner {
+    gap: 32px;
+    padding-block: 72px;
+  }
+}

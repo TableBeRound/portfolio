@@ -1,9 +1,21 @@
-/* Stage: full window width, same space above and below the letters.
-   --s (square size) and --x (left offset of the name) come from computeLayout();
-   the fallbacks below are used for the first paint only. */
+/* Stage: full window width, same space above and below the name.
+   --s (square size) and --x (left edge of the name block) come from computeLayout();
+   the fallbacks below are used for the first paint only. The block is 9 squares wide on
+   desktop and 6 on tablets and phones (names stacked and centred). */
 .hero-stage {
-  --s: calc((min(100%, var(--content)) - var(--gutter) * 2) / 6);
-  --x: calc((100% - var(--s) * 6) / 2);
+  --span: 9;
+  --s: calc((min(100%, var(--content)) - var(--gutter) * 2) / var(--span));
+  --x: calc((100% - var(--s) * var(--span)) / 2);
+  /* A little space between the title band and each name */
+  --gap-y: max(6px, calc(var(--s) * 0.1));
+  /* Title band: half the original padding around the title, i.e. halfway between one square
+     and the title's line height, but never less than 8px above and below */
+  --role-size: clamp(18px, 2.6vw, 32px);
+  --role-line: calc(var(--role-size) * 1.15);
+  --band: max(
+    calc((var(--s) + var(--role-line)) / 2),
+    calc(var(--role-line) + 16px)
+  );
   position: relative;
   overflow: hidden;
   padding-block: var(--hero-space);
@@ -14,7 +26,7 @@
   cursor: default;
 }
 
-/* Hidden squares across the whole width, in the letter rows only */
+/* Hidden squares across the whole width, on the two name rows only */
 .hero-field {
   position: absolute;
   inset: var(--hero-space) 0 auto;
@@ -37,12 +49,37 @@
   background: var(--tile-hover);
 }
 
-/* The name: 6 columns of whole squares, centred on the same grid as the field */
+/* The title row's own ruled band: a line above and below, as wide as the content area,
+   fading out at both ends (a tone shift within the line colour, not a hue gradient) */
+.hero-band {
+  --rule: linear-gradient(
+    90deg,
+    transparent,
+    var(--line) 12%,
+    var(--line) 88%,
+    transparent
+  );
+  position: absolute;
+  left: 50%;
+  top: calc(var(--hero-space) + var(--s) + var(--gap-y));
+  width: calc(min(100%, var(--content)) - var(--gutter) * 2);
+  height: var(--band);
+  translate: -50% 0;
+  background:
+    var(--rule) top / 100% 2px no-repeat,
+    var(--rule) bottom / 100% 2px no-repeat;
+  pointer-events: none;
+}
+
+/* The name block on the same grid as the field.
+   Row 1 TUCKER (columns 1-6), row 2 the title band, row 3 LAVELL
+   (columns 4-9 under the K on desktop; columns 1-6 when centred). */
 .hero-name {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(6, var(--s));
-  grid-template-rows: repeat(3, var(--s));
+  grid-template-columns: repeat(var(--span), var(--s));
+  grid-template-rows: var(--s) var(--band) var(--s);
+  row-gap: var(--gap-y);
   width: max-content;
   margin-left: var(--x);
   pointer-events: none;
@@ -50,94 +87,43 @@
 
 .hero-letter {
   position: relative;
-  grid-row: var(--dr);
-  grid-column: var(--dc);
   container-type: inline-size;
   display: grid;
   place-items: center;
   pointer-events: auto;
 }
 
-/* The widest letter (A) is 1.03em of ink, so 82cqi fills the square with about 8% clearance per side */
+/* Space Mono Bold: the tallest letter (C) is 0.72em of ink, so 116cqi fills the square's
+   height with about 8% clearance top and bottom; letters are narrower than the square. */
 .hero-letter b {
   font-family: var(--display);
-  font-weight: 400;
-  font-size: 82cqi;
+  font-weight: 700;
+  font-size: 116cqi;
   line-height: 1;
   text-box: trim-both cap alphabetic;
 }
 
-/* White title card, attached to the bottom of the stage, full width with content in the column */
-.title-card {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.title-card-inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px;
-  align-items: center;
-  padding-block: 32px;
-}
-
-.title-card-role {
-  font-size: clamp(22px, 2.6vw, 30px);
+/* Title in the ruled band. The left inset matches the T's ink (about 20% of a square in),
+   so the title lines up with the start of the name. */
+.hero-role {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  align-self: center;
+  padding-left: calc(var(--s) * 0.2);
+  font-size: var(--role-size);
   line-height: 1.15;
   font-weight: 500;
-  margin-bottom: 8px;
 }
 
-.title-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--ink-2);
-}
-
-.title-card-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 8px;
-  background: var(--peri);
-  vertical-align: 1px;
-}
-
-.title-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn-outline {
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgb(14 13 20 / 0.2);
-}
-
-.btn-outline:hover {
-  background: rgb(14 13 20 / 0.06);
-}
-
-.title-card a:focus-visible {
-  outline-color: var(--violet);
-}
-
-@media (max-width: 720px) {
-  .hero-name {
-    grid-template-rows: repeat(2, var(--s));
+/* Tablets and phones: names stacked and centred, title centred between them */
+@media (max-width: 1024px) {
+  .hero-stage {
+    --span: 6;
   }
 
-  .hero-letter {
-    grid-row: var(--pr);
-    grid-column: var(--pc);
-  }
-
-  .title-card-inner {
-    grid-template-columns: 1fr;
-    padding-block: 24px;
+  .hero-role {
+    padding-left: 0;
+    text-align: center;
   }
 }
 

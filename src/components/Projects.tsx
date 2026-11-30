@@ -1,19 +1,12 @@
 import { site } from '../content/site'
+import Section from './Section'
 import './Projects.css'
 
 export default function Projects() {
   const { heading, items } = site.projects
   return (
-    <section
-      id="projects"
-      className="wrap projects"
-      aria-labelledby="projects-heading"
-    >
-      <p className="eyebrow">
-        <b>03</b> / Projects
-      </p>
-      <h2 id="projects-heading">{heading}</h2>
-      <ul className="projects-list">
+    <Section id="projects" number="03" label="Projects" heading={heading}>
+      <ul className="rows projects-list">
         {items.map((p, i) => (
           <li key={i}>
             <span className="projects-name">{p.name}</span>
@@ -27,6 +20,6 @@ export default function Projects() {
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   )
 }

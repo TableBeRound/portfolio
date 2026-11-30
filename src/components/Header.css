@@ -45,3 +45,9 @@
 .site-header nav a:hover {
   color: var(--text);
 }
+
+@media (max-width: 720px) {
+  .site-header .nav-wide {
+    display: none;
+  }
+}

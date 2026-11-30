@@ -1,0 +1,52 @@
+.contact-link {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: baseline;
+  padding-block: 24px;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+.contact-label {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.contact-value {
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.15;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.contact-arrow {
+  font-size: 20px;
+  color: var(--text-2);
+  transition:
+    color 150ms var(--ease),
+    transform 150ms var(--ease);
+}
+
+.contact-link:hover .contact-value,
+.contact-link:hover .contact-arrow {
+  color: var(--peri);
+}
+
+.contact-link:hover .contact-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 720px) {
+  .contact-link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    padding-block: 20px;
+  }
+
+  .contact-label {
+    grid-column: 1 / -1;
+  }
+}
