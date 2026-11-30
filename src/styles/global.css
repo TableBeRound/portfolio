@@ -1,0 +1,5 @@
+/* Design tokens and base styles arrive in Phase 2. */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
