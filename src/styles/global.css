@@ -1,5 +1,127 @@
-/* Design tokens and base styles arrive in Phase 2. */
+/* Self-hosted fonts (Latin subset): no requests to Google */
+@import '@fontsource/chango/latin-400.css';
+@import '@fontsource/roboto/latin-400.css';
+@import '@fontsource/roboto/latin-500.css';
+@import '@fontsource/roboto-mono/latin-400.css';
+
+/* Design tokens. Dark theme only. Every text color passes 4.5:1 on its background. */
+:root {
+  color-scheme: dark;
+
+  /* Night ramp */
+  --bg: #0e0d14;
+  --tile-hover: #121119;
+  --raised: #1e1c28;
+  --raised-2: #2a2838;
+  --text: #eeedf5; /* 16.6:1 on --bg */
+  --text-2: #a9a7b8; /* 8.2:1 */
+  --muted: #8d8ba3; /* 5.5:1 */
+  --line: rgb(238 237 245 / 0.12);
+
+  /* Accents: periwinkle for text and marks, violet for fills only (2.9:1 as text, never use it as text) */
+  --peri: #7878ff; /* 5.5:1 on --bg */
+  --violet: #7000ff; /* white on it 6.7:1 */
+  --violet-hover: #6200e0;
+
+  /* Paper: the white title card */
+  --paper: #f5f4fa;
+  --ink: #0e0d14; /* 17.7:1 on --paper */
+  --ink-2: #55536a; /* 6.8:1 */
+
+  /* Type */
+  --display: Chango, 'Arial Black', sans-serif;
+  --sans: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Roboto Mono', ui-monospace, Consolas, monospace;
+
+  /* Layout and motion */
+  --content: 1200px;
+  --gutter: 24px;
+  --hero-space: 40px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+p,
+h1,
+h2,
+ul {
+  margin: 0;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--peri);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font: 500 15px var(--sans);
+  text-decoration: none;
+  transition:
+    background-color 150ms var(--ease),
+    transform 120ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--violet);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--violet-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Value statement under the hero */
+.value-statement {
+  max-width: 36rem;
+  margin-top: 48px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--text-2);
 }

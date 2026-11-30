@@ -1,0 +1,148 @@
+/* Stage: full window width, same space above and below the letters.
+   --s (square size) and --x (left offset of the name) come from computeLayout();
+   the fallbacks below are used for the first paint only. */
+.hero-stage {
+  --s: calc((min(100%, var(--content)) - var(--gutter) * 2) / 6);
+  --x: calc((100% - var(--s) * 6) / 2);
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--hero-space);
+  cursor: default;
+}
+
+.hero-stage * {
+  cursor: default;
+}
+
+/* Hidden squares across the whole width, in the letter rows only */
+.hero-field {
+  position: absolute;
+  inset: var(--hero-space) 0 auto;
+}
+
+.hero-tile {
+  display: block;
+  background: var(--bg);
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
+  transition:
+    transform 220ms var(--ease),
+    background-color 180ms var(--ease);
+}
+
+.hero-field .hero-tile {
+  position: absolute;
+}
+
+.hero-tile:hover {
+  background: var(--tile-hover);
+}
+
+/* The name: 6 columns of whole squares, centred on the same grid as the field */
+.hero-name {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, var(--s));
+  grid-template-rows: repeat(3, var(--s));
+  width: max-content;
+  margin-left: var(--x);
+  pointer-events: none;
+}
+
+.hero-letter {
+  position: relative;
+  grid-row: var(--dr);
+  grid-column: var(--dc);
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+/* The widest letter (A) is 1.03em of ink, so 82cqi fills the square with about 8% clearance per side */
+.hero-letter b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 82cqi;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+/* White title card, attached to the bottom of the stage, full width with content in the column */
+.title-card {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.title-card-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding-block: 32px;
+}
+
+.title-card-role {
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.15;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.title-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.title-card-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--peri);
+  vertical-align: 1px;
+}
+
+.title-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-outline {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgb(14 13 20 / 0.2);
+}
+
+.btn-outline:hover {
+  background: rgb(14 13 20 / 0.06);
+}
+
+.title-card a:focus-visible {
+  outline-color: var(--violet);
+}
+
+@media (max-width: 720px) {
+  .hero-name {
+    grid-template-rows: repeat(2, var(--s));
+  }
+
+  .hero-letter {
+    grid-row: var(--pr);
+    grid-column: var(--pc);
+  }
+
+  .title-card-inner {
+    grid-template-columns: 1fr;
+    padding-block: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tile {
+    transform: none;
+  }
+}
