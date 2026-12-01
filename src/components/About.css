@@ -1,8 +1,0 @@
-.about-body {
-  display: grid;
-  gap: 16px;
-  max-width: 40rem;
-  font-size: 19px;
-  line-height: 1.6;
-  color: var(--text-2);
-}

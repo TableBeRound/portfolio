@@ -2,28 +2,24 @@
 @import '@fontsource/space-mono/latin-700.css';
 @import '@fontsource/roboto/latin-400.css';
 @import '@fontsource/roboto/latin-500.css';
+@import '@fontsource/roboto/latin-500-italic.css'; /* the italic NEXT in About */
 @import '@fontsource/roboto-mono/latin-400.css';
 
-/* Design tokens. Dark theme only. Every text color passes 4.5:1 on its background. */
+/* Design tokens. Light page; every text colour passes 4.5:1 on its background. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Night ramp */
-  --bg: #0e0d14;
-  --text: #eeedf5; /* 16.6:1 on --bg */
-  --text-2: #a9a7b8; /* 8.2:1 */
-  --muted: #8d8ba3; /* 5.5:1 */
-  --line: rgb(238 237 245 / 0.12);
+  /* Paper: the white bar, hero and sections */
+  --paper: #ffffff;
+  --ink: #0e0d14; /* 19.3:1 on --paper */
+  --ink-2: #55536a; /* 7.6:1 */
 
-  /* Accents: periwinkle for text and marks, violet for fills only (2.9:1 as text, never use it as text) */
-  --peri: #7878ff; /* 5.5:1 on --bg */
-  --violet: #7000ff; /* white on it 6.7:1 */
-  --violet-hover: #6200e0;
+  /* Accents: violet for headings, accents and the footer band; periwinkle only in the BREAK glitch */
+  --violet: #6600cc; /* web-safe violet, AAA: 8.62:1 on white, white on it 8.62:1, 7.00:1 on lavender */
+  --peri: #7878ff;
 
-  /* Paper: the cream hero and fixed bar */
-  --paper: #f2f1eb;
-  --ink: #0e0d14; /* 16.9:1 on --paper */
-  --ink-2: #55536a; /* 6.5:1 */
+  /* Lavender: the About band, a tint of the violet */
+  --lavender: #ece4fb;
 
   /* Type */
   --display: 'Space Mono', ui-monospace, monospace;
@@ -50,8 +46,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
   font: 400 16px/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -64,7 +60,7 @@ ul {
 }
 
 a:focus-visible {
-  outline: 2px solid var(--peri);
+  outline: 2px solid var(--violet);
   outline-offset: 3px;
 }
 
@@ -81,33 +77,6 @@ a:focus-visible {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  height: 48px;
-  padding: 0 20px;
-  border-radius: 8px;
-  font: 500 15px var(--sans);
-  text-decoration: none;
-  transition:
-    background-color 150ms var(--ease),
-    transform 120ms var(--ease);
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn-primary {
-  background: var(--violet);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  background: var(--violet-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,27 +108,4 @@ a:focus-visible {
 
 main:focus {
   outline: none;
-}
-
-.site-footer {
-  padding-block: 96px 48px;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--muted);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
-
-.site-footer a {
-  color: var(--text-2);
-  text-decoration: none;
-}
-
-.site-footer a:hover {
-  color: var(--text);
-}
-
-.site-footer p {
-  margin-right: auto;
 }

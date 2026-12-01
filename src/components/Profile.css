@@ -1,0 +1,186 @@
+/* About on a lavender band (a tint of the violet); experience and skills on white */
+.profile {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.profile-about-band {
+  background: var(--lavender);
+}
+
+.profile-inner {
+  display: grid;
+  gap: 48px;
+  padding-block: 48px; /* same above and below */
+}
+
+/* Left aligned with room on the right, so lines stay a comfortable length on wide screens */
+.profile-inner > *,
+.profile-about > * {
+  max-width: 800px;
+}
+
+/* About: the lead a size up in ink, a blank line, then the rest in grey */
+.profile-about {
+  padding-block: 48px; /* same above and below */
+  line-height: 1.3;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.profile-lead {
+  font-size: clamp(26px, 2.9vw, 36px);
+}
+
+.profile-rest {
+  margin-top: 1.3em; /* one blank line */
+  font-size: clamp(22px, 2.4vw, 30px);
+  color: #68667a; /* lightest grey that passes 4.5:1 on lavender (4.52:1) */
+}
+
+.profile-accent {
+  color: var(--violet); /* 7.00:1 on lavender */
+  font-style: italic;
+}
+
+/* Section headings: plain sentence-case titles, a step below the About lead */
+.profile-heading {
+  margin-bottom: 24px;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--violet); /* 8.62:1 on white */
+}
+
+/* Experience and skills share one row rhythm: 16px above and below each row,
+   a hairline between rows */
+.profile-list {
+  padding: 0;
+  list-style: none;
+}
+
+.profile-list li {
+  padding-block: 16px;
+}
+
+.profile-list li + li {
+  border-top: 1px solid rgb(14 13 20 / 0.12);
+}
+
+.profile-list li:first-child {
+  padding-top: 0;
+}
+
+.profile-list li:last-child {
+  padding-bottom: 0;
+}
+
+.profile-list li {
+  display: grid;
+  gap: 4px 24px;
+  align-items: baseline;
+}
+
+/* Role, company, then dates on the right */
+/* Contributions: name, then what was done, in the same first column as experience */
+.profile-contributions li {
+  grid-template-columns: 216px 1fr;
+}
+
+.profile-experience li {
+  grid-template-columns: 216px 1fr auto; /* role column fits "Quality Assurance Analyst" */
+}
+
+/* Skills table: group name in ink, then its skills in three even columns,
+   a hairline between groups */
+.profile-skills {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profile-skills th,
+.profile-skills td {
+  padding: 16px 0;
+  vertical-align: top;
+}
+
+.profile-skills tr:first-child > * {
+  padding-top: 0;
+}
+
+.profile-skills tr:last-child > * {
+  padding-bottom: 0;
+}
+
+.profile-skills tr + tr {
+  border-top: 1px solid rgb(14 13 20 / 0.12);
+}
+
+.profile-skills th {
+  width: 240px; /* 216px column + 24px gap, the same as experience */
+  padding-right: 24px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink); /* same black as the experience roles */
+}
+
+.profile-skills ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 16px;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+
+.profile-years {
+  font: 400 14px var(--mono);
+  color: var(--ink-2);
+}
+
+.profile-name {
+  font-weight: 500;
+}
+
+.profile-detail {
+  color: var(--ink-2);
+}
+
+.profile-experience .profile-years {
+  text-align: right;
+}
+
+/* Phones: role, company and dates stacked; group name above its skills */
+@media (max-width: 720px) {
+  .profile-contributions li,
+  .profile-experience li {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-experience .profile-years {
+    text-align: left;
+  }
+
+  /* Group name above its skills, skills in two columns */
+  .profile-skills,
+  .profile-skills tbody,
+  .profile-skills tr,
+  .profile-skills th,
+  .profile-skills td {
+    display: block;
+    width: auto;
+  }
+
+  .profile-skills th,
+  .profile-skills tr:last-child > th {
+    padding-bottom: 8px;
+  }
+
+  .profile-skills td {
+    padding-top: 0;
+  }
+
+  .profile-skills ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

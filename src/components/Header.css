@@ -1,11 +1,12 @@
-/* Stays at the top while scrolling; the hairline keeps it apart from the dark sections */
+/* Violet bar that stays at the top while scrolling. Name in white (8.62:1);
+   title and status in a light violet tint (7.14:1), both pass AAA (7:1) */
 .site-bar {
+  --bar-muted: #f0e6fa;
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 1px 0 rgb(14 13 20 / 0.1);
+  background: var(--violet);
+  color: #fff;
 }
 
 .site-header {
@@ -22,7 +23,7 @@
 
 .site-title {
   font-size: 15px;
-  color: var(--ink-2);
+  color: var(--bar-muted);
 }
 
 .site-status {
@@ -31,7 +32,21 @@
   gap: 8px;
   margin-left: auto;
   font: 400 14px / 1 var(--mono);
-  color: var(--ink-2);
+  color: var(--bar-muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+.site-status:hover {
+  color: #fff;
+}
+
+.site-status:hover span {
+  text-decoration: underline;
+}
+
+.site-status:focus-visible {
+  outline-color: #fff;
 }
 
 .site-status svg {

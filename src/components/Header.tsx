@@ -1,14 +1,14 @@
 import { site } from '../content/site'
 import './Header.css'
 
-// Fixed bar: name, title and availability. No links.
+// Fixed bar: name, title, and "Looking for work", which jumps to the footer links.
 export default function Header() {
   return (
     <header className="site-bar">
       <div className="wrap site-header">
         <p className="site-name">{site.name}</p>
         <p className="site-title">{site.title}</p>
-        <p className="site-status">
+        <a className="site-status" href="#contact">
           {/* Lucide "briefcase-business" icon, ISC licence */}
           <svg
             viewBox="0 0 24 24"
@@ -25,7 +25,7 @@ export default function Header() {
             <rect width="20" height="14" x="2" y="6" rx="2" />
           </svg>
           <span>{site.status}</span>
-        </p>
+        </a>
       </div>
     </header>
   )

@@ -1,0 +1,67 @@
+/* Violet band: white text on violet (8.62:1, AAA). Content capped at 800px like the sections above. */
+.site-footer {
+  background: var(--violet);
+  color: #fff;
+}
+
+.footer-inner {
+  padding-block: 40px 24px;
+}
+
+.footer-inner > * {
+  max-width: 800px;
+}
+
+.footer-heading {
+  font: 700 clamp(32px, 4.4vw, 48px) / 1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+/* The three links, large enough to find at a glance, underlined and split by bars */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-links a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.footer-bar {
+  color: rgb(255 255 255 / 0.5);
+}
+
+/* © alone at the bottom, small, under a light hairline */
+.footer-copy {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+  font: 400 13px var(--mono);
+}
+
+.site-footer a:focus-visible {
+  outline-color: #fff;
+}
+
+/* Narrow phones: the row would wrap and leave a bar hanging, so stack the links without bars */
+@media (max-width: 400px) {
+  .footer-links {
+    flex-direction: column;
+  }
+
+  .footer-bar {
+    display: none;
+  }
+}
