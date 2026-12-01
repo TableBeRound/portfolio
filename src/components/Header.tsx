@@ -1,35 +1,32 @@
 import { site } from '../content/site'
 import './Header.css'
 
-// On phones only Contact stays visible (see Header.css); the rest is a short scroll away.
-const navItems = [
-  { href: '#about', label: 'About', phone: false },
-  { href: '#skills', label: 'Skills', phone: false },
-  { href: '#projects', label: 'Projects', phone: false },
-  { href: '#contact', label: 'Contact', phone: true },
-]
-
+// Fixed bar: name, title and availability. No links.
 export default function Header() {
   return (
-    <header className="wrap site-header">
-      <a className="wordmark" href="#main">
-        <span className="wordmark-mark" aria-hidden="true">
-          <i />
-          <i />
-        </span>
-        {site.name}
-      </a>
-      <nav aria-label="Sections">
-        {navItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className={item.phone ? undefined : 'nav-wide'}
+    <header className="site-bar">
+      <div className="wrap site-header">
+        <p className="site-name">{site.name}</p>
+        <p className="site-title">{site.title}</p>
+        <p className="site-status">
+          {/* Lucide "briefcase-business" icon, ISC licence */}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            {item.label}
-          </a>
-        ))}
-      </nav>
+            <path d="M12 12h.01" />
+            <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+            <rect width="20" height="14" x="2" y="6" rx="2" />
+          </svg>
+          <span>{site.status}</span>
+        </p>
+      </div>
     </header>
   )
 }

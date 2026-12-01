@@ -1,0 +1,183 @@
+/* The three BREAK effects (glitch, split, shatter), each played once per 4s turn.
+   The copies drawn by ::before/::after have empty alt text, so screen readers read the word once. */
+.break-word {
+  --break-dur: 4s;
+  position: relative;
+  display: inline-block;
+  color: var(--break);
+}
+
+.break-word::before,
+.break-word::after {
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Glitch: a short jitter at the end of the turn, with two offset slices */
+.break-word.glitch {
+  animation: bw-jit var(--break-dur) steps(1);
+}
+
+.break-word.glitch::before {
+  color: var(--break);
+  animation: bw-g1 var(--break-dur) steps(1);
+}
+
+.break-word.glitch::after {
+  color: var(--peri);
+  animation: bw-g2 var(--break-dur) steps(1);
+}
+
+@keyframes bw-jit {
+  0%,
+  86%,
+  100% {
+    transform: none;
+  }
+  88% {
+    transform: skewX(-8deg);
+  }
+  92% {
+    transform: skewX(6deg) translateX(2px);
+  }
+  95% {
+    transform: none;
+  }
+}
+
+@keyframes bw-g1 {
+  0%,
+  86%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    transform: none;
+  }
+  88% {
+    clip-path: inset(8% 0 62% 0);
+    transform: translateX(-0.14em);
+  }
+  91% {
+    clip-path: inset(52% 0 22% 0);
+    transform: translateX(0.1em);
+  }
+  94% {
+    clip-path: inset(30% 0 45% 0);
+    transform: translateX(-0.07em);
+  }
+}
+
+@keyframes bw-g2 {
+  0%,
+  86%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    transform: none;
+  }
+  89% {
+    clip-path: inset(65% 0 8% 0);
+    transform: translateX(0.12em);
+  }
+  92% {
+    clip-path: inset(18% 0 58% 0);
+    transform: translateX(-0.1em);
+  }
+  95% {
+    clip-path: inset(42% 0 30% 0);
+    transform: translateX(0.05em);
+  }
+}
+
+/* Split: the word cracks along a diagonal and the halves pull apart */
+.break-word.split {
+  color: transparent;
+}
+
+.break-word.split::before,
+.break-word.split::after {
+  color: var(--break);
+}
+
+.break-word.split::before {
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 0 62%);
+  animation: bw-s1 var(--break-dur) cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.break-word.split::after {
+  clip-path: polygon(0 62%, 100% 42%, 100% 100%, 0 100%);
+  animation: bw-s2 var(--break-dur) cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@keyframes bw-s1 {
+  0%,
+  35%,
+  90%,
+  100% {
+    transform: none;
+  }
+  45%,
+  75% {
+    transform: translate(0.14em, -0.09em) rotate(-2deg);
+  }
+}
+
+@keyframes bw-s2 {
+  0%,
+  35%,
+  90%,
+  100% {
+    transform: none;
+  }
+  45%,
+  75% {
+    transform: translate(-0.14em, 0.09em) rotate(1deg);
+  }
+}
+
+/* Shatter: the letters drop and tilt, then snap back */
+.break-shards {
+  position: absolute;
+  inset: 0;
+  display: none;
+  color: var(--break);
+}
+
+.break-word.shatter {
+  color: transparent;
+}
+
+.break-word.shatter::before,
+.break-word.shatter::after {
+  content: none;
+}
+
+.break-word.shatter .break-shards {
+  display: block;
+}
+
+.break-shards span {
+  display: inline-block;
+  animation: bw-sh var(--break-dur) cubic-bezier(0.5, 0, 0.3, 1);
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+@keyframes bw-sh {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  55%,
+  78% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .break-word,
+  .break-word::before,
+  .break-word::after,
+  .break-shards span {
+    animation: none;
+  }
+}

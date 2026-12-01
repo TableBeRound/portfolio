@@ -1,134 +1,76 @@
-/* Stage: full window width, same space above and below the name.
-   --s (square size) and --x (left edge of the name block) come from computeLayout();
-   the fallbacks below are used for the first paint only. The block is 9 squares wide on
-   desktop and 6 on tablets and phones (names stacked and centred). */
-.hero-stage {
-  --span: 9;
-  --s: calc((min(100%, var(--content)) - var(--gutter) * 2) / var(--span));
-  --x: calc((100% - var(--s) * var(--span)) / 2);
-  /* A little space between the title band and each name */
-  --gap-y: max(6px, calc(var(--s) * 0.1));
-  /* Title band: half the original padding around the title, i.e. halfway between one square
-     and the title's line height, but never less than 8px above and below */
-  --role-size: clamp(18px, 2.6vw, 32px);
-  --role-line: calc(var(--role-size) * 1.15);
-  --band: max(
-    calc((var(--s) + var(--role-line)) / 2),
-    calc(var(--role-line) + 16px)
-  );
-  position: relative;
-  overflow: hidden;
-  padding-block: var(--hero-space);
-  cursor: default;
+/* Cream hero under the fixed bar. --break is the colour of the animated word. */
+.hero {
+  --break: #e24b4a; /* 3.7:1 on --paper: passes for large text only, so keep it headline-sized */
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.hero-stage * {
-  cursor: default;
+.hero-inner {
+  display: grid;
+  gap: 32px;
+  padding-block: 96px 64px;
 }
 
-/* Hidden squares across the whole width, on the two name rows only */
-.hero-field {
-  position: absolute;
-  inset: var(--hero-space) 0 auto;
+.hero-head {
+  font: 700 clamp(36px, 7.4vw, 92px) / 1.02 var(--display);
+  letter-spacing: -0.02em;
 }
 
-.hero-tile {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-outline {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgb(14 13 20 / 0.2);
+}
+
+.btn-outline:hover {
+  background: rgb(14 13 20 / 0.06);
+}
+
+/* Topics spread edge to edge, a bar halfway between each pair */
+.hero-topics {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 0 0;
+  border-top: 1px solid rgb(14 13 20 / 0.1);
+  list-style: none;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.hero-bar {
+  color: rgb(14 13 20 / 0.25);
+}
+
+.hero-cue {
   display: block;
-  background: var(--bg);
-  transform: translate(var(--dx, 0px), var(--dy, 0px));
-  transition:
-    transform 220ms var(--ease),
-    background-color 180ms var(--ease);
+  padding-block: 40px;
+  text-align: center;
+  font: 400 14px / 1 var(--mono);
+  color: var(--ink-2);
+  text-decoration: none;
 }
 
-.hero-field .hero-tile {
-  position: absolute;
+.hero-cue:hover {
+  color: var(--ink);
 }
 
-.hero-tile:hover {
-  background: var(--tile-hover);
+.hero a:focus-visible {
+  outline-color: var(--violet);
 }
 
-/* The title row's own ruled band: a line above and below, as wide as the content area,
-   fading out at both ends (a tone shift within the line colour, not a hue gradient) */
-.hero-band {
-  --rule: linear-gradient(
-    90deg,
-    transparent,
-    var(--line) 12%,
-    var(--line) 88%,
-    transparent
-  );
-  position: absolute;
-  left: 50%;
-  top: calc(var(--hero-space) + var(--s) + var(--gap-y));
-  width: calc(min(100%, var(--content)) - var(--gutter) * 2);
-  height: var(--band);
-  translate: -50% 0;
-  background:
-    var(--rule) top / 100% 2px no-repeat,
-    var(--rule) bottom / 100% 2px no-repeat;
-  pointer-events: none;
-}
-
-/* The name block on the same grid as the field.
-   Row 1 TUCKER (columns 1-6), row 2 the title band, row 3 LAVELL
-   (columns 4-9 under the K on desktop; columns 1-6 when centred). */
-.hero-name {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(var(--span), var(--s));
-  grid-template-rows: var(--s) var(--band) var(--s);
-  row-gap: var(--gap-y);
-  width: max-content;
-  margin-left: var(--x);
-  pointer-events: none;
-}
-
-.hero-letter {
-  position: relative;
-  container-type: inline-size;
-  display: grid;
-  place-items: center;
-  pointer-events: auto;
-}
-
-/* Space Mono Bold: the tallest letter (C) is 0.72em of ink, so 116cqi fills the square's
-   height with about 8% clearance top and bottom; letters are narrower than the square. */
-.hero-letter b {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 116cqi;
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
-}
-
-/* Title in the ruled band. The left inset matches the T's ink (about 20% of a square in),
-   so the title lines up with the start of the name. */
-.hero-role {
-  grid-row: 2;
-  grid-column: 1 / -1;
-  align-self: center;
-  padding-left: calc(var(--s) * 0.2);
-  font-size: var(--role-size);
-  line-height: 1.15;
-  font-weight: 500;
-}
-
-/* Tablets and phones: names stacked and centred, title centred between them */
-@media (max-width: 1024px) {
-  .hero-stage {
-    --span: 6;
+/* Below 760px the gaps would drop under 24px: stack the topics, without bars */
+@media (max-width: 759px) {
+  .hero-topics {
+    flex-direction: column;
+    gap: 8px;
   }
 
-  .hero-role {
-    padding-left: 0;
-    text-align: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-tile {
-    transform: none;
+  .hero-bar {
+    display: none;
   }
 }

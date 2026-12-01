@@ -10,9 +10,6 @@
 
   /* Night ramp */
   --bg: #0e0d14;
-  --tile-hover: #121119;
-  --raised: #1e1c28;
-  --raised-2: #2a2838;
   --text: #eeedf5; /* 16.6:1 on --bg */
   --text-2: #a9a7b8; /* 8.2:1 */
   --muted: #8d8ba3; /* 5.5:1 */
@@ -23,10 +20,10 @@
   --violet: #7000ff; /* white on it 6.7:1 */
   --violet-hover: #6200e0;
 
-  /* Paper: the white title card */
-  --paper: #f5f4fa;
-  --ink: #0e0d14; /* 17.7:1 on --paper */
-  --ink-2: #55536a; /* 6.8:1 */
+  /* Paper: the cream hero and fixed bar */
+  --paper: #f2f1eb;
+  --ink: #0e0d14; /* 16.9:1 on --paper */
+  --ink-2: #55536a; /* 6.5:1 */
 
   /* Type */
   --display: 'Space Mono', ui-monospace, monospace;
@@ -36,7 +33,7 @@
   /* Layout and motion */
   --content: 1200px;
   --gutter: 24px;
-  --hero-space: 40px;
+  --bar: 64px; /* fixed bar height */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -45,6 +42,10 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: var(--bar); /* jump links land below the fixed bar */
 }
 
 body {
@@ -145,4 +146,20 @@ main:focus {
   font-family: var(--mono);
   font-size: 13px;
   color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.site-footer a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--text);
+}
+
+.site-footer p {
+  margin-right: auto;
 }

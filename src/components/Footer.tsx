@@ -8,6 +8,12 @@ export default function Footer() {
       <p>
         © {year} {site.name}
       </p>
+      <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
+      <a href={site.links.github} target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
     </footer>
   )
 }

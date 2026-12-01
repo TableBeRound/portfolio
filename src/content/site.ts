@@ -9,21 +9,17 @@ export type Project = {
 
 export type SkillGroup = { label: string; items: string[] }
 
-export type ContactLink = {
-  label: string
-  value: string // what the visitor sees
-  href: string
-  external?: boolean // opens in a new tab
-  download?: boolean
-}
-
 export const site = {
   name: 'Tucker Lavell',
   title: 'Senior QA Analyst',
-  // Value statement, shown large under the title card, with five topics below it.
-  // Lead rewritten from the owner's summary with unslop: same facts, no hype words, no trailing period.
-  statement: {
-    lead: 'I test software for federal government contracts, from business requirements to release',
+  status: 'Looking for work', // in the fixed bar, next to the briefcase
+
+  // Impact statement: "I BREAK software, / then tell you how". The word is animated.
+  hero: {
+    before: 'I',
+    word: 'BREAK',
+    after: 'software,',
+    line2: 'then tell you how',
     // Testing focus areas, worded by the owner
     topics: [
       'Section 508 (A11Y)',
@@ -35,11 +31,14 @@ export const site = {
   },
 
   links: {
+    email: 'mailto:[[EMAIL]]', // "Get in touch"
     resume: '[[RESUME_PDF_URL]]',
+    linkedin: '[[LINKEDIN_URL]]',
+    github: '[[GITHUB_URL]]',
   },
 
   about: {
-    heading: '[[About heading]]',
+    heading: 'How I break it',
     paragraphs: ['[[3–4 sentences about you, in plain language]]'],
   },
 
@@ -73,30 +72,5 @@ export const site = {
         description: '[[What you did and what changed, with the figure]]',
       },
     ] satisfies Project[],
-  },
-
-  contact: {
-    heading: '[[Contact heading]]',
-    links: [
-      { label: 'Email', value: '[[EMAIL]]', href: 'mailto:[[EMAIL]]' },
-      {
-        label: 'LinkedIn',
-        value: '[[linkedin.com/in/…]]',
-        href: '[[LINKEDIN_URL]]',
-        external: true,
-      },
-      {
-        label: 'GitHub',
-        value: '[[github.com/…]]',
-        href: '[[GITHUB_URL]]',
-        external: true,
-      },
-      {
-        label: 'Résumé',
-        value: 'Download PDF',
-        href: '[[RESUME_PDF_URL]]',
-        download: true,
-      },
-    ] satisfies ContactLink[],
   },
 } as const

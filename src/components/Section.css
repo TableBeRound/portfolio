@@ -1,6 +1,5 @@
 .section {
   padding-block: 96px 0;
-  scroll-margin-top: 24px;
 }
 
 .section-eyebrow {
@@ -24,7 +23,7 @@
   letter-spacing: -0.01em;
 }
 
-/* Hairline list rows, shared by Projects and Contact */
+/* Hairline list rows (Projects) */
 .rows {
   padding: 0;
   list-style: none;
