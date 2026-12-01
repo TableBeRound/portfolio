@@ -44,6 +44,13 @@ html {
   scroll-padding-top: var(--bar); /* jump links land below the fixed bar */
 }
 
+/* Jump links (Looking for work) glide instead of jumping; off for people who ask for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   background: var(--paper);
