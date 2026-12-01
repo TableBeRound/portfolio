@@ -1,5 +1,7 @@
 # Tucker Lavell · Senior QA Analyst
 
+[![CI](https://github.com/TableBeRound/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/TableBeRound/portfolio/actions/workflows/ci.yml)
+
 Source for my résumé contact site: a single page built with React, TypeScript and Vite.
 
 Live: https://tableberound.github.io/portfolio/
@@ -29,7 +31,7 @@ npm run build      # production build into dist/
 npm run preview    # serve the built site locally
 ```
 
-Pushing to `main` deploys to GitHub Pages through GitHub Actions once CI passes.
+Every push and pull request runs the checks and the build in GitHub Actions (`.github/workflows/ci.yml`). A push to `main` that passes is deployed to GitHub Pages; if any check fails, nothing is deployed.
 
 ## Editing content
 
